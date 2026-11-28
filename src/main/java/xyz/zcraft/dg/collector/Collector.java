@@ -8,12 +8,15 @@ import java.util.Properties;
 import java.util.Scanner;
 
 public class Collector {
-    static void main(String[] args) throws Exception {
+    static void main() throws Exception {
         var config = new Properties();
+
         try (var reader = Files.newBufferedReader(Path.of("config.properties"))) {
             config.load(reader);
         }
+
         var url = URI.create(config.getProperty("controller.url", ""));
+
         try (var client = new ControllerClient(url, config.getProperty("controller.token", ""));
              var input = new Scanner(System.in)) {
             System.out.println("输入 damage 3.5 或 death，每行提交一个事件。输入 quit 退出。");
